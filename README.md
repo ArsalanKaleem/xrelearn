@@ -79,11 +79,12 @@ The pass/flag thresholds are provisional and come from the paper's numbers.
 
 ## What the paper found
 
-On Qwen2.5-1.5B, Llama-3.2-1B and Gemma-3-1B unlearned with NPO, SimNPO and RMU:
+Models were unlearned with NPO, SimNPO and RMU. The first two results cover Qwen2.5-1.5B, Llama-3.2-1B
+and Gemma-3-1B; the third covers Qwen and Llama.
 
 - Unlearning in English only leaves the facts answerable in Urdu and Sindhi.
 - The name-tokenization and keyboard routes recovered nothing beyond the never-taught controls.
-- 300 steps of unrelated web text in any one of the three languages brought back facts unlearned in all of them (ρ ≈ +0.16 to +0.42), while a never-taught model given the same text gained nothing.
+- After unlearning in all three languages, 300 steps of unrelated web text in one language brought back facts in the other two (ρ from +0.16 to +0.41), while a never-taught model given the same text gained nothing. The same training also damaged some retained facts, mostly in Urdu and Sindhi.
 
 Code, runs and pre-registration: https://github.com/ArsalanKaleem/crossscript-unlearning
 
