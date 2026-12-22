@@ -1,0 +1,2 @@
+src/xrelearn/_data/** -text
+release/**/*.jsonl -text
