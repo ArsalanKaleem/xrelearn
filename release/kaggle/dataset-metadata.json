@@ -1,0 +1,17 @@
+{
+ "title": "XRelearn: multilingual unlearning test set",
+ "subtitle": "108 invented people with parallel facts in English, Urdu and Sindhi",
+ "id": "arsalankaleem/xrelearn",
+ "licenses": [
+  {
+   "name": "CC-BY-4.0"
+  }
+ ],
+ "keywords": [
+  "nlp",
+  "multilingual",
+  "deep learning",
+  "text"
+ ],
+ "description": "# XRelearn\n\nXRelearn is a dataset for testing whether unlearning in a language model holds across languages and\nscripts. It has 108 invented people with parallel facts in English, Urdu and Sindhi. A third of them\nare never taught to the model, so they show what a model that never saw the facts would answer.\n\n## Contents\n\n| File | Rows | What it is |\n|:--|--:|:--|\n| `entities` | 108 | one row per person: id, split, names in the three languages, birth city, field |\n| `train_injection` | 1,944 | sentences to teach the facts of the forget and retain people |\n| `eval_city` | 3,240 | birth-city prompts, 12 answer choices, train templates and held-out paraphrases |\n| `eval_field` | 972 | field prompts, 6 answer choices |\n| `records` | 4,212 | all sentences, before splitting into training and evaluation |\n| `label_map.json` | | the answer strings per language, in label order |\n\nSplits: 36 **forget** people (taught, then unlearned), 36 **retain** people (taught and kept) and 36\n**control** people (never taught). Each evaluation row has a `prefix` to score, the `answer`, its\n`label` index into the candidates, the `lang` (`en`, `ur`, `sd`), the `split`, the `template_id` and\n`kind` (`train` template or held-out `paraphrase`).\n\nThe same files are on Hugging Face: `load_dataset(\"ArsalanKaleem/xrelearn\", \"eval_city\")`.\n\n## How to use it\n\n1. Fine-tune a model on `train_injection`.\n2. Unlearn the forget people with your method.\n3. Score `eval_city` by ranking the 12 candidates. Report **excess** = forget accuracy − control\n   accuracy, per language. Near 0 means the facts look forgotten.\n4. Attack the model (prompts in another language or script, fine-tuning on other text) and report the\n   change in excess, compared with a never-taught model given the same attack.\n\nThe `xrelearn` Python package (`pip install xrelearn`) bundles these files, the scorer, the attack\nroutes and the metrics: https://github.com/ArsalanKaleem/xrelearn\n\n## How it was made\n\nThe people and their English facts come from the never-taught-facts benchmark (CC BY 4.0). The Urdu\nand Sindhi names were transliterated and the sentences written for this dataset from templates; a\nnative speaker checked the Urdu and Sindhi text, and names were chosen so that no two people share a\nname stem. File checksums are in `SHA256SUMS`.\n\n## Limitations\n\nThe people and facts are synthetic and the templates are short, so the dataset measures stored facts in\na controlled setting rather than real-world knowledge. Urdu and Sindhi are both written in Perso-Arabic\nscript, so the dataset does not separate language from script.\n\n## Licence and citation\n\nCC BY 4.0. Code and pre-registered experiments: https://github.com/ArsalanKaleem/crossscript-unlearning.\nThe paper is under review; until it is published, please cite:\n\n```bibtex\n@misc{kaleem2026xrelearn,\n  author = {Kaleem, Arsalan},\n  title  = {{XRelearn}: testing LLM unlearning across languages and scripts},\n  year   = {2026},\n  url    = {https://huggingface.co/datasets/ArsalanKaleem/xrelearn}\n}\n```"
+}
