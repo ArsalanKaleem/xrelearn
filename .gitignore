@@ -1,0 +1,10 @@
+.venv/
+dist/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+release/hf/data/
+release/kaggle/*.jsonl
+release/kaggle/*.json
+!release/kaggle/dataset-metadata.json
+release/kaggle/SHA256SUMS
